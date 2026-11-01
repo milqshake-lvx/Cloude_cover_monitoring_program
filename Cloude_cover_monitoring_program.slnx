@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Cloude_cover_monitoring_program.vcxproj" />
+  <Project Path="Cloude_cover_monitoring_program.vcxproj" Id="6061e8cd-2405-4e1d-a102-13859adce979" />
 </Solution>

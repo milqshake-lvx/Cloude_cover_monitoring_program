@@ -15,15 +15,25 @@ float calc_q(float x_curr, float x_prev, float d) {
 }
 
 int get_state(float q, float l) {
-    if (q < -l - 1e-5f) return -1;
-    if (q > l + 1e-5f) return 1; /*На всякий случай прибавляем погрешность*/
+    if (q < -l - 1e-5f) {
+        return -1;
+    }
+    if (q > l + 1e-5f) {
+        return 1; /* На всякий случай прибавляем погрешность */
+    }
     return 0;
 }
 
 void print_state(int state) {
-    if (state == -1) printf("СНИЖЕНИЕ\n");
-    else if (state == 1) printf("РОСТ\n");
-    else printf("НОРМА\n");
+    if (state == -1) {
+        printf("СНИЖЕНИЕ\n");
+    }
+    else if (state == 1) {
+        printf("РОСТ\n");
+    }
+    else {
+        printf("НОРМА\n");
+    }
 }
 
 int main() {
@@ -33,8 +43,8 @@ int main() {
     float l = 0.8f;
     float d = 5.0f;
 
-    /*Значения за 5 отсчетов по времени (t = 1...5)
-     Для RPC на t=2 и t=4 взяты измерения, дающие максимальное отклонение*/
+    /* Значения за 5 отсчетов по времени (t = 1...5)
+       Для RPC на t=2 и t=4 взяты измерения, дающие максимальное отклонение */
     float lat[N] = { 43.7f, 44.2f, 44.7f, 50.6f, 51.1f };
     float qry[N] = { 53.8f, 57.2f, 55.2f, 53.2f, 51.2f };
     float rpc[N] = { 32.0f, 31.3f, 30.6f, 37.5f, 34.5f };
@@ -73,7 +83,9 @@ int main() {
             printf("-> ИНЦИДЕНТ! time=%d, type=%d, count=%d, value=%.2f\n",
                 inc.time, inc.type, inc.count, inc.value);
         }
-        else printf("-> Инцидентов нет\n");
+        else {
+            printf("-> Инцидентов нет\n");
+        }
 
         printf("\n");
     }
