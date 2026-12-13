@@ -145,14 +145,14 @@ $$Q_i = \frac{X_i - X_{i-k}}{D}$$
 
 ### 9. Алгоритм анализа динамики
 После цикла по отсчётам готовые массивы передаются в функции анализа:
-- `find_peaks` собирает все шаги с инцидентом в массив `incidents` и возвращает их число;
+- `find_incidents` собирает все шаги с инцидентом в массив `incidents` и возвращает их число;
 - функции `calc_mean`, `calc_min`, `calc_max`, `calc_range` и `calc_coefficient_of_variation` считают статистики по рядам `Q` каждого компонента;
 - `compare_interval_parts` сравнивает вторую половину интервала с первой;
 - `compare_components` выбирает компонент с наибольшим средним модулем `Q`.
 
 ```mermaid
 flowchart LR
-    A["Массив results[0..M-1]"] --> B["find_peaks -> incidents[]"]
+    A["Массив results[0..M-1]"] --> B["find_incidents -> incidents[]"]
     A --> C["Статистики Q: mean, min, max, range, CV"]
     A --> D["compare_interval_parts"]
     C --> E["compare_components"]
@@ -163,7 +163,7 @@ flowchart LR
 *Рисунок 2 — Сборка инцидентов и расчёт статистик по массиву результатов.*
 
 ### 10. Описание алгоритма поиска пиков/событий
-Функция `find_peaks(const StepResult results[], int count, Incident peaks[])` проходит по `results` от `0` до `count - 1`. Когда `results[i].has_incident` равно `1`, она пишет в `peaks[found]` номер отсчёта `time`, тип `1`, число проблемных компонентов `count` и значение `q_lat` в `value`, увеличивая счётчик `found`. В конце возвращает `found`.
+Функция `find_incidents(const StepResult results[], int count, Incident peaks[])` проходит по `results` от `0` до `count - 1`. Когда `results[i].has_incident` равно `1`, она пишет в `peaks[found]` номер отсчёта `time`, тип `1`, число проблемных компонентов `count` и значение `q_lat` в `value`, увеличивая счётчик `found`. В конце возвращает `found`.
 
 ### 11. Массив результатов
 Массив `StepResult results[MAX_N]` хранит данные по каждому шагу `j = i - K` (отсчёт `t = i + 1`):
