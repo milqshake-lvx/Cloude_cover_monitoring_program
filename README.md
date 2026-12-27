@@ -55,6 +55,7 @@
 
 Схема работы (Этапы 1–2):
 
+*Рисунок 1 — Схема чтения данных, расчёта Q и проверки инцидента.*
 ```mermaid
 flowchart LR
     A["Файл data.txt (X1..Xn)"] --> B["read_measurements"]
@@ -62,9 +63,9 @@ flowchart LR
     C --> D["get_state"]
     D --> E["is_incident & StepResult"]
 ```
-*Рисунок 1 — Схема чтения данных, расчёта Q и проверки инцидента.*
-![Блок-схема read_measurements](schema2.drawio.png)
+
 *Рисунок 2 — Блок-схема разбора записи и выбора лучшей пары при дублях.*
+![Блок-схема read_measurements](schema2.drawio.png)
 
 
 ### 6. Организация данных
