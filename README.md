@@ -180,12 +180,12 @@ flowchart LR
 ### 12. Статистический анализ
 По массиву из `m` значений `Q` (`m = n - K`) считаются:
 
-1. Среднее (`calc_mean`): $$\bar{Q} = \frac{1}{m} \sum_{j=1}^{m} q_j$$
+1. Среднее (`calc_mean`): $\bar{Q} = \frac{1}{m} \sum_{j=1}^{m} q_j$
 2. Минимум (`calc_min`) и максимум (`calc_max`): $$Q_{\min} = \min_{1 \le j \le m} q_j, \qquad Q_{\max} = \max_{1 \le j \le m} q_j$$
-3. Размах (`calc_range`): $$R = Q_{\max} - Q_{\min}$$
-4. Коэффициент вариации (`calc_coefficient_of_variation`): $$CV = \frac{\sigma}{|\bar{Q}|} \cdot 100\, \quad \text{где } \sigma = \sqrt{\frac{1}{m} \sum_{j=1}^{m} (q_j - \bar{Q})^2}$$
+3. Размах (`calc_range`): $R = Q_{\max} - Q_{\min}$
+4. Коэффициент вариации (`calc_coefficient_of_variation`): $CV = \frac{\sigma}{|\bar{Q}|} \cdot 100\%, \quad \text{где } \sigma = \sqrt{\frac{1}{m} \sum_{j=1}^{m} (q_j - \bar{Q})^2}$
    При `m <= 1` или `|mean| < EPS` возвращается `0.0f`.
-5. Разница половин интервала (`compare_interval_parts`): $$\Delta\bar{Q} = \bar{Q}_{\text{second}} - \bar{Q}_{\text{first}}$$
+5. Разница половин интервала (`compare_interval_parts`): $\Delta \bar{Q} = \bar{Q}_{\text{second}} - \bar{Q}_{\text{first}}$
    где граница деления `mid = count / 2`.
 6. Сравнение компонентов (`compare_components`):
    Сравнивает `fabsf(mean_lat)`, `fabsf(mean_qry)` и `fabsf(mean_rpc)` и возвращает `1` (`LAT`), `2` (`QRY`) или `3` (`RPC`) для наибольшего значения.
