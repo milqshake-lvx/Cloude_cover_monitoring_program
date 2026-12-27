@@ -35,10 +35,6 @@ int read_measurements(char* filename, float lat[], float qry[], float rpc[], int
 			fclose(fp);
 			return -2;
 		}
-		if (step < 1 || step > MAX_N) {
-			fclose(fp);
-			return -3;
-		}
 		idx = step - 1;
 		if (strcmp(code, "LAT") == 0) {
 			comp_values = raw_lat[idx];
@@ -52,7 +48,10 @@ int read_measurements(char* filename, float lat[], float qry[], float rpc[], int
 			comp_values = raw_rpc[idx];
 			comp_count = &cnt_rpc[idx];
 		}
-		else { fclose(fp); return -5; }
+		else {
+			fclose(fp);
+			return -3;
+		}
 
 		if (*comp_count >= MAX_DUP) {
 			fclose(fp);
@@ -66,10 +65,7 @@ int read_measurements(char* filename, float lat[], float qry[], float rpc[], int
 	}
 	fclose(fp);
 
-	if (read_items == 0 || max_step == 0) return -6;
-
 	for (i = 0; i < max_step; i++) {
-		if (cnt_lat[i] == 0 || cnt_qry[i] == 0 || cnt_rpc[i] == 0) return -7;
 		lat[i] = raw_lat[i][0];
 		qry[i] = raw_qry[i][0];
 		rpc[i] = raw_rpc[i][0];
@@ -81,6 +77,15 @@ int read_measurements(char* filename, float lat[], float qry[], float rpc[], int
 
 	*n_out = max_step;
 	return 0;
+}
+
+float print_comp_stats(char* name, float arr[], int count) {
+	float mean = calc_mean(arr, count);
+	printf("%-9s | %7.2f | %7.2f | %7.2f | %7.2f | %10.2f\n", 
+		name, mean, calc_min(arr, count),
+		calc_max(arr, count), calc_range(arr, count),
+		calc_coefficient_of_variation(arr, count));
+	return mean;
 }
 
 float calc_q(float x_curr, float x_prev, float d) {
@@ -104,8 +109,8 @@ int is_incident(int st_lat, int st_qry, int st_rpc) {
 }
 
 int find_incidents(StepResult results[], int count, Incident peaks[]) {
-	int i, found = 0;
-	for (i = 0; i < count; i++) {
+	int found = 0;
+	for (int i = 0; i < count; i++) {
 		if (results[i].has_incident) {
 			peaks[found].time = results[i].time;
 			peaks[found].type = 1;
@@ -119,27 +124,22 @@ int find_incidents(StepResult results[], int count, Incident peaks[]) {
 
 float calc_mean(float arr[], int count) {
 	float sum = 0.0f;
-	int i;
 	if (count <= 0) return 0.0f;
-	for (i = 0; i < count; i++) sum += arr[i];
+	for (int i = 0; i < count; i++) sum += arr[i];
 	return sum / (float)count;
 }
 
 float calc_min(float arr[], int count) {
-	float min_val;
-	int i;
 	if (count <= 0) return 0.0f;
-	min_val = arr[0];
-	for (i = 1; i < count; i++) if (arr[i] < min_val) min_val = arr[i];
+	float min_val = arr[0];
+	for (int i = 1; i < count; i++) if (arr[i] < min_val) min_val = arr[i];
 	return min_val;
 }
 
 float calc_max(float arr[], int count) {
-	float max_val;
-	int i;
 	if (count <= 0) return 0.0f;
-	max_val = arr[0];
-	for (i = 1; i < count; i++) if (arr[i] > max_val) max_val = arr[i];
+	float max_val = arr[0];
+	for (int i = 1; i < count; i++) if (arr[i] > max_val) max_val = arr[i];
 	return max_val;
 }
 
@@ -148,20 +148,20 @@ float calc_range(float arr[], int count) {
 }
 
 float calc_coefficient_of_variation(float arr[], int count) {
-	float mean, sq_sum = 0.0f, std_dev;
-	int i;
-	mean = calc_mean(arr, count);
+	float sq_sum = 0.0f, sigma;
+	float mean = calc_mean(arr, count);
 	if (count <= 1) return 0.0f;
 	if (fabsf(mean) < EPS) return 0.0f;
-	for (i = 0; i < count; i++) sq_sum += (arr[i] - mean) * (arr[i] - mean);
-	std_dev = sqrtf(sq_sum / (float)count);
-	return (std_dev / fabsf(mean)) * 100.0f;
+	for (int i = 0; i < count; i++) {
+		sq_sum += (arr[i] - mean) * (arr[i] - mean);
+	}
+	sigma = sqrtf(sq_sum / (float)count);
+	return (sigma / fabsf(mean)) * 100.0f;
 }
 
 float compare_interval_parts(float arr[], int count) {
-	int mid;
 	if (count < 2) return 0.0f;
-	mid = count / 2;
+	int mid = count / 2;
 	return calc_mean(arr + mid, count - mid) - calc_mean(arr, mid);
 }
 

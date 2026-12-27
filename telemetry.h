@@ -9,8 +9,8 @@
 #define MAX_N 100
 #define MAX_DUP 10
 #define K 2
-#define L_CRIT 0.8f
-#define D_NORM 5.0f
+#define L 0.8f
+#define D 5.0f
 #define EPS 1e-5f
 #define INPUT_FILE "data.txt"
 
@@ -35,11 +35,14 @@ typedef struct {
 
 int read_measurements(char* filename, float lat[], float qry[], float rpc[], int* n_out);
 void pick_best_pair(float raw[][MAX_DUP], int cnt[], float out[], int max_step);
+float print_comp_stats(char* name, float arr[], int count);
+
 float calc_q(float x_curr, float x_prev, float d);
 int get_state(float q, float l);
 char* state_name(int st);
 int is_incident(int st_lat, int st_qry, int st_rpc);
 int find_incidents(StepResult results[], int count, Incident peaks[]);
+
 float calc_mean(float arr[], int count);
 float calc_min(float arr[], int count);
 float calc_max(float arr[], int count);
