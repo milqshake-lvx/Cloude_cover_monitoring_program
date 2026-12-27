@@ -78,13 +78,11 @@ int read_measurements(char* filename, float lat[], float qry[], float rpc[], int
 	return 0;
 }
 
-float print_comp_stats(char* name, float arr[], int count) {
-	float mean = calc_mean(arr, count);
+void print_comp_stats(char* name, float arr[], int count) {
 	printf("%-9s | %7.2f | %7.2f | %7.2f | %7.2f | %10.2f\n", 
-		name, mean, calc_min(arr, count),
+		name, calc_mean(arr, count), calc_min(arr, count),
 		calc_max(arr, count), calc_range(arr, count),
 		calc_coefficient_of_variation(arr, count));
-	return mean;
 }
 
 float calc_q(float x_curr, float x_prev, float d) {

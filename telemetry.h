@@ -35,7 +35,7 @@ typedef struct {
 
 int read_measurements(char* filename, float lat[], float qry[], float rpc[], int* n_out);
 void pick_best_pair(float raw[][MAX_DUP], int cnt[], float out[], int max_step);
-float print_comp_stats(char* name, float arr[], int count);
+void print_comp_stats(char* name, float arr[], int count);
 
 float calc_q(float x_curr, float x_prev, float d);
 int get_state(float q, float l);
