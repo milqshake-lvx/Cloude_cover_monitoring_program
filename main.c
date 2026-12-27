@@ -18,7 +18,7 @@ int main() {
 
 	status = read_measurements(INPUT_FILE, lat, qry, rpc, &n);
 	if (status != 0) {
-		printf("Ошибка чтения файла '%s' (код %d).\n", INPUT_FILE, status);
+		printf("Ошибка чтения файла (код %d).\n", status);
 		return -1;
 	}
 	if (n <= K) {
@@ -80,8 +80,8 @@ int main() {
 		compare_interval_parts(q_qry_arr, res_count),
 		compare_interval_parts(q_rpc_arr, res_count));
 
-	best_comp = compare_components(mean_lat, mean_qry, mean_rpc);
 	puts("=== Сравнение компонентов по среднему отклонению |Q| ===");
+	best_comp = compare_components(mean_lat, mean_qry, mean_rpc);
 	printf("Наибольшее отклонение у компонента: %s\n",
 		best_comp == 1 ? "LAT" : (best_comp == 2 ? "QRY" : "RPC"));
 

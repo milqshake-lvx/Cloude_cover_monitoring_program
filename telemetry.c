@@ -1,6 +1,6 @@
 #include "telemetry.h"
 
-void pick_best_pair(float raw[][MAX_DUP], int cnt[], float out[], int max_step) {
+void pick_best_pair(float raw[][MAX_DUP], int cnt[], float arr[], int max_step) {
 	int i, a, b;
 	float best_diff, diff;
 
@@ -12,8 +12,8 @@ void pick_best_pair(float raw[][MAX_DUP], int cnt[], float out[], int max_step) 
 				diff = fabsf(raw[i][a] - raw[i - K][b]);
 				if (diff > best_diff) {
 					best_diff = diff;
-					out[i] = raw[i][a];
-					out[i - K] = raw[i - K][b];
+					arr[i] = raw[i][a];
+					arr[i - K] = raw[i - K][b];
 				}
 			}
 		}
@@ -25,7 +25,7 @@ int read_measurements(char* filename, float lat[], float qry[], float rpc[], int
 	float raw_lat[MAX_N][MAX_DUP], raw_qry[MAX_N][MAX_DUP], raw_rpc[MAX_N][MAX_DUP];
 	int cnt_lat[MAX_N] = { 0 }, cnt_qry[MAX_N] = { 0 }, cnt_rpc[MAX_N] = { 0 };
 	float val, * comp_values;
-	int step, max_step = 0, read_items = 0, i, idx, scanned, * comp_count;
+	int step, max_step = 0, i, idx, scanned, * comp_count;
 	char code[16];
 
 	if ((fp = fopen(filename, "r")) == NULL) return -1;
@@ -61,7 +61,6 @@ int read_measurements(char* filename, float lat[], float qry[], float rpc[], int
 		*comp_count += 1;
 
 		if (step > max_step) max_step = step;
-		read_items++;
 	}
 	fclose(fp);
 
