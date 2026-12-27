@@ -65,7 +65,7 @@ flowchart LR
 ```
 
 *Рисунок 2 — Блок-схема разбора записи и выбора лучшей пары при дублях.*
-![Блок-схема read_measurements](schema2.drawio.png)
+![Блок-схема read_measurements](schemav2.drawio.png)
 
 
 ### 6. Организация данных
