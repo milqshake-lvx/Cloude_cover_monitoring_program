@@ -35,6 +35,10 @@ int read_measurements(char* filename, float lat[], float qry[], float rpc[], int
 			fclose(fp);
 			return -2;
 		}
+		if (step < 1 || step > MAX_N) {
+			fclose(fp);
+			return -5;
+		}
 		idx = step - 1;
 		if (strcmp(code, "LAT") == 0) {
 			comp_values = raw_lat[idx];
@@ -57,10 +61,7 @@ int read_measurements(char* filename, float lat[], float qry[], float rpc[], int
 			fclose(fp);
 			return -4;
 		}
-		if (step < 1 || step > MAX_N) {
-			fclose(fp);
-			return -5;
-		}
+
 		comp_values[*comp_count] = val;
 		*comp_count += 1;
 
