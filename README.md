@@ -158,7 +158,7 @@ flowchart LR
     D --> F
     E --> F
 ```
-*Рисунок 2 — Сборка инцидентов и расчёт статистик по массиву результатов.*
+*Рисунок 3 — Сборка инцидентов и расчёт статистик по массиву результатов.*
 
 ### 10. Описание алгоритма поиска пиков/событий
 Функция `find_incidents(const StepResult results[], int count, Incident peaks[])` проходит по `results` от `0` до `count - 1`. Когда `results[i].has_incident` равно `1`, она пишет в `peaks[found]` номер отсчёта `time`, тип `1`, число проблемных компонентов `count` и значение `q_lat` в `value`, увеличивая счётчик `found`. В конце возвращает `found`.
@@ -182,7 +182,7 @@ flowchart LR
 2. Минимум (`calc_min`) и максимум (`calc_max`): $Q_{\min} = \min_{1 \le j \le m} q_j$, $Q_{\max} = \max_{1 \le j \le m} q_j$
 3. Размах (`calc_range`): $R = Q_{\max} - Q_{\min}$
 4. Коэффициент вариации (`calc_coefficient_of_variation`): $CV = \frac{\sigma}{|\bar{Q}|} \cdot 100$ %, где $\sigma = \sqrt{\frac{1}{m} \sum_{j=1}^{m} (q_j - \bar{Q})^2}$. При `m <= 1` или `|mean| < EPS` возвращается `0.0f`.
-5. Разница половин интервала (`compare_interval_parts`): $\Delta \bar{Q} = \bar{Q}_{\mathrm{second}} - \bar{Q}_{\mathrm{first}}$, где граница деления `mid = count / 2`.
+5. Разница половин интервала (`compare_interval_parts`): $`\Delta \bar{Q} = \bar{Q}_{\mathrm{II}} - \bar{Q}_{\mathrm{I}}`$, где граница деления `mid = count / 2`.
 6. Сравнение компонентов (`compare_components`): Сравнивает `fabsf(mean_lat)`, `fabsf(mean_qry)` и `fabsf(mean_rpc)` и возвращает `1` (`LAT`), `2` (`QRY`) или `3` (`RPC`) для наибольшего значения.
 
 ### 13. Результаты работы программы
